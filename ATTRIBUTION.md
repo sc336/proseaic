@@ -1,5 +1,9 @@
 # Attribution
 
+This project is based on a fork of [rhavekost/author-toolkit](https://github.com/rhavekost/author-toolkit),
+licensed under the MIT License (Copyright (c) 2026 rhavekost). The upstream
+copyright notice and license terms are retained in [`LICENSE`](LICENSE).
+
 This project vendors third-party skills. Their original licenses and copyright
 notices are preserved inside each skill directory.
 

@@ -22,6 +22,12 @@ SOFTWARE.
 
 ---
 
+This repository is a fork of author-toolkit:
+https://github.com/rhavekost/author-toolkit
+
+The upstream copyright notice and MIT license terms above are retained; this
+fork is distributed under the same MIT License.
+
 This project vendors third-party skills that retain their original licenses.
 See ATTRIBUTION.md for a list of vendored components and their upstream
 license files. The vendored `avoid-ai-writing` skill is MIT-licensed

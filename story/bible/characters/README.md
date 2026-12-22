@@ -1,6 +1,7 @@
 # Character files
 
-One file per named character, named after them (e.g. `mara.md`). Created by
+One file per named character, in lowercase kebab-case (e.g.
+`character-name.md`). Created by
 the director in Phase 1; afterwards only through the workflow's change
 control (the character's checker reviews entries; the director approves
 anything that touches plot or other characters; contradictions of existing

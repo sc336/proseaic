@@ -1,14 +1,19 @@
-# Project Cubecrash
+# Writing System
 
-This repo hosts a collaboratively written novel produced by an agent team.
+This repo is the reusable writing system for an agent-team novel workflow. It
+is not a story repo and holds no live story canon. Live stories live in their
+own repos and consume this system as a dependency. The templates under `story/`
+show the layout each story repo uses.
 
-- Before any story work, read `process/workflow.md` — it is the operating
-  manual for the team, and it defines budgets, approvals, and escalation.
-- Story canon lives under `story/` (pitch, bible, chapters). Follow the
-  workflow's change-control rules. Writing decisions are one immutable ADR per
-  file under `story/bible/decisions/`; never edit, delete, reorder, or
-  renumber an existing ADR — corrections and supersessions are new files
-  citing the old ID. Process/tooling decisions live in the files they govern.
+- Before changing the workflow, role definitions, or story templates, read
+  `process/workflow.md` — it is the operating manual for the team, and it
+  defines budgets, approvals, and escalation.
+- Story repos hold their own canon under `story/` (pitch, bible, chapters).
+  Follow the workflow's change-control rules there. Writing decisions are one
+  immutable ADR per file under `story/bible/decisions/`; never edit, delete,
+  reorder, or renumber an existing ADR — corrections and supersessions are
+  new files citing the old ID. Process/tooling decisions live in the files
+  they govern.
 - The team's shared role instructions live in `.opencode/roles/`; paired
   pipeline and interactive definitions live in `.opencode/agents/`. To run
   the pipeline, use `/swarm` or select **orchestrator-pipeline**. To talk
@@ -16,3 +21,6 @@ This repo hosts a collaboratively written novel produced by an agent team.
   Authority settles choices; the text settles facts — see the workflow.
 - `skills/` and `references/` are craft reference material; the team consumes
   them read-only.
+
+Keep this repo story-agnostic: story-specific instructions, canon, and config
+belong in the story repo.

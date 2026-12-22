@@ -9,7 +9,7 @@
 
 Wanted in the pitch (broad is fine — the director expands):
 
-- Working title (currently "Cubecrash", after the repo) and genre
+- Working title (TBD) and genre
 - Premise and overarching plot
 - Themes
 - Key characters

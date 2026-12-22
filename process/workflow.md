@@ -1,6 +1,6 @@
-# Writing Team Workflow — Project Cubecrash
+# Writing Team Workflow
 
-Operating manual for the agent team writing this novel. **Any session doing
+Operating manual for the agent team writing a novel. **Any session doing
 story work reads this file first and follows it exactly.** The author is the
 final authority; their rulings are logged as ADR files under
 `story/bible/decisions/` and never overruled.
@@ -346,7 +346,7 @@ The pipeline is not running then, but the constitution still is:
    - Draft: "Draft chapter 3. Beats: <rows from plot.md>. Debt items:
      <list>. Style: story/bible/style.md."
    - Review: "Review mode, chapter 3, draft at story/chapters/ch03/chapter.md."
-     (character checker adds: "Character: Mara.")
+     (character checker adds: "Character: <name>.")
    - Verify: "Verify mode, chapter 3. Your blocking objections: S1, S3. Draft
      at …"
    - Steer: "Steer on chapter 3 blocking issues: <list with citations>."

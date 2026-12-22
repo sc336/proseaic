@@ -10,9 +10,8 @@ repo-wide rules).
 ## Files
 
 - One decision per file, named `D<n>-<short-kebab-title>.md`.
-- Writing decision numbering starts at **D12**. D1–D11 were initial
-  setup/process decisions; their logic was folded into the governing process
-  files, and their IDs are retired.
+- Writing decision numbering starts at **D1**. Never renumber existing ADRs;
+  new decisions always take the next unused number.
 - There is no aggregate decision log. List this directory to see the
   decisions, and read every ADR whose scope touches your task. Before any
   review, steer, ruling, or canon change, read the decision ADRs so you do not

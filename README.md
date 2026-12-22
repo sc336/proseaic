@@ -1,195 +1,220 @@
-# Writing Skills for Claude Code
+# Proseaic — Writing System
 
-> **Further development is at KostLabs.** These skills now live in the KostLabs skills
-> marketplace: **https://github.com/kost-labs/skills**. New versions ship there:
->
-> ```
-> /plugin marketplace add kost-labs/skills
-> /plugin install author@kostlabs
-> ```
->
-> This repo stays up so existing installs keep working, but it won't get new features.
+Proseaic is the reusable writing system for a collaborative agent-team novel
+workflow. This is the **system repository**, not a story repository: it holds
+the process manual, story-repo templates, craft skills, and shared reference
+material. No live pitch, story bible, chapters, or writing-decision ADRs live
+here. The files under `story/` are templates and stubs showing the layout a
+story repository uses; they are not a drafted novel.
 
-A Claude Code plugin with specialized skills for fiction and narrative nonfiction authors.
+This repository was forked from
+[rhavekost/author-toolkit](https://github.com/rhavekost/author-toolkit) and
+retains its craft skills and Claude Code plugin packaging. See
+[Attribution](#attribution) and [License](#license).
 
-## Session Continuity
+## What is here
 
-Book projects span weeks or months, and Claude has no memory between sessions. All three skills now treat the project's blueprint or Story Bible as persistent state: read it at session start, update it when foundations change, and write a short note to `sessions/YYYY-MM-DD_topic-slug.md` at session end. The prose-mechanics skill uses a per-project audit tracker the same way.
+- `process/workflow.md` — operating manual for the writing team: phases,
+  change control, objection rules, budgets, and escalation.
+- `story/` — story-repository templates: `pitch.md`, bible files, chapter
+  layout/summary template, and decision ADR template.
+- `skills/` — craft skills for fiction, narrative nonfiction, story structure,
+  prose mechanics, and AI-writing detection/rewrite.
+- `references/finding-schema.json` — shared JSON schema for diagnostic
+  findings emitted by skill audits.
+- `AGENTS.md` — instructions for agents working on the system repository.
+- `.claude-plugin/` — Claude Code plugin metadata retained from the upstream
+  `author-toolkit` fork.
+- `ATTRIBUTION.md` — upstream and vendored-skill credits.
+- `LICENSE` — MIT license with upstream credit.
 
-## Skills Included
+The workflow also names system-owned team role and agent definitions under
+`.opencode/roles/` and `.opencode/agents/`. Those definitions belong to the
+system, not to any one story, and should stay story-agnostic.
 
-### Fiction Workshop
-Collaborative fiction writing and editing with 5 editorial personas:
-- **Developmental Editor** - Plot, pacing, structure, stakes
-- **Line Editor** - Prose rhythm, word choice, "show don't tell"
-- **Character Consultant** - Voice consistency, motivation, arc
-- **Continuity Tracker** - Timeline, world facts, internal consistency
-- **Brainstorm Partner** - "What if" exploration, problem-solving
+## Setting up a new story repository
 
-Includes genre-specific guides for:
-- Spy thrillers (tradecraft, tension, moral complexity)
-- Hard sci-fi (technical accuracy, worldbuilding, geopolitics)
+Each story gets its own repository. The story repository holds the story
+files; this repository is attached underneath it as `system/`. The commands
+below are for a terminal on your computer. Replace `YOUR-NAME` and `my-story`
+with your GitHub account and the new story's short repository name. Run each
+command from the folder where you keep your writing projects.
 
-### Character Archetypes
-Fiction-only companion to Fiction Workshop's character work. Two taxonomies plus four analysis modes for using archetypes diagnostically:
-- **Narrative-Role Archetypes** - Vogler/Campbell's 8 character functions (Hero, Mentor, Threshold Guardian, Herald, Shapeshifter, Shadow, Trickster, Ally)
-- **Personality Archetypes** - Jungian 12 (Mark & Pearson model): Innocent, Everyman, Hero, Caregiver, Explorer, Rebel, Lover, Creator, Jester, Sage, Magician, Ruler
-- **Analyzer** - Diagnose or recommend an archetype pairing
-- **Audit** - Flag stock/cliché use of an established archetype
-- **Conformance** - Check for unexplained archetype drift across chapters
-- **Ensemble** - Check cast-level archetype balance and gaps
+1. **Create an empty repository on GitHub.** Name it after the story (for
+   example `my-story`) and leave "Add a README file" unchecked. Keep it private
+   if the story is private.
 
-Archetype is a starting scaffold, not a finished character — pair with Fiction Workshop's Want/Need/Wound/Lie framework to individualize.
+2. **Download the empty repository and enter it.**
 
-### Story Structure
-Percentage-anchored macro plot structure, drawn from K.M. Weiland's landmark-beat model and James Scott Bell's signpost catalog:
-- **Landmark Beats** - 11-beat skeleton (Hook, Inciting Event, First Plot Point, Pinch Points, Midpoint, Third Plot Point, Climax, Resolution) with percentages and diagnostics
-- **Signposts** - Bell's 14 named checkpoints (Disturbance, Mirror Moment, Doorways of No Return, Q Factor, and more), overlaid on the landmarks or placed relatively between them
-- **Map** - Place beats and signposts for a story not yet drafted
-- **Audit** - Locate where beats actually land in an existing manuscript and flag missing, mistimed, or thin ones
+   ```sh
+   git clone git@github.com:YOUR-NAME/my-story.git
+   cd my-story
+   ```
 
-Weiland's beats answer *where* a turning point falls; Bell's signposts answer *what psychological work* it needs to do.
+3. **Attach this writing system as a submodule.** This creates a `system/`
+   folder that points at a fixed version of Proseaic; the system files are not
+   copied into your story repository.
 
-### Narrative Nonfiction
-For self-help, prescriptive nonfiction, and structural-argument books with storytelling elements:
-- **Transformation Arc** - Reader journey design
-- **Metaphor Consistency** - Extended metaphor management
-- **Exercise Design** - Practical application sections
-- **Reveal Engineering** - Twist/reframe setup and payoff across four patterns:
-  - *Permission-reframe* (training-wheels frame released as validation)
-  - *Empirical* (counterintuitive data overturns received wisdom)
-  - *Structural* (visible surface reframed by hidden mechanism)
-  - *Conceptual* (new category installed; old framework dissolved)
-- **Voice Editing** - Tone and persona consistency
+   ```sh
+   git submodule add git@github.com:sc336/proseaic.git system
+   git submodule update --init --recursive
+   ```
 
-### Prose Mechanics
-Sentence-level diagnostic audits for finished or near-finished drafts (fiction or nonfiction):
-- **Active/Passive Audit** - Unjustified passive constructions, hidden agency
-- **Parallel Structure Audit** - Broken grammatical parallels in lists, comparisons, series
-- **Sentence Length Variance** - Flat-rhythm detection at the paragraph level
-- **Accessibility Audit** - Readability scoring and structural accessibility (prose, not WCAG)
+4. **Copy the story templates into place.**
 
-Run audits one at a time, in order. Each pass produces a flagged-issues report for author review.
+   ```sh
+   cp -R system/story ./story
+   ```
 
-### Avoid AI Writing
-Audits and rewrites text to remove AI-ism patterns that make prose sound
-machine-generated. Supports two modes:
-- **Detect mode** — Flag AI-isms only; no rewriting. Use when auditing
-  published content, someone else's writing, or when you want to decide
-  yourself what to fix.
-- **Rewrite mode** (default) — Flag AI-isms and rewrite the text to fix them.
+   Fill in `story/pitch.md` and the files under `story/bible/` as the workflow
+   directs. The template files are starting points; they are the story's live
+   memory from this point on.
 
-Recommended workflow: run `avoid-ai-writing` after the line-edit pass in
-either `fiction-workshop` or `narrative-nonfiction` to catch any residual
-AI patterns before final polish.
+5. **Make the system files visible under the names the workflow expects.**
+   These commands create shortcuts (symbolic links), not copies, so the story
+   always reads the system files under `system/`:
 
-Vendored from [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing)
-(MIT). See [ATTRIBUTION.md](ATTRIBUTION.md).
+   ```sh
+   ln -s system/process process
+   ln -s system/skills skills
+   ln -s system/references references
+   ```
 
-## Installation
+6. **Link OpenCode's team definitions if present.** If the system repository
+   contains `.opencode/roles`, `.opencode/agents`, or `.opencode/commands`,
+   link them into the story repository so OpenCode can find the team's role
+   instructions, pipeline definitions, and slash commands:
 
-### Direct from GitHub
-```bash
-/plugin install github:rhavekost/author-toolkit
+   ```sh
+   mkdir -p .opencode
+   ln -s ../system/.opencode/roles .opencode/roles
+   ln -s ../system/.opencode/agents .opencode/agents
+   ln -s ../system/.opencode/commands .opencode/commands
+   ```
+
+   If a folder does not exist in `system/.opencode/`, skip its line for now.
+
+7. **Create `opencode.json` in the story repository root** with exactly this
+   content. This points OpenCode at the fiction skills and the system
+   reference:
+
+   ```jsonc
+   {
+     "$schema": "https://opencode.ai/config.json",
+     "skills": ["./system/skills"],
+     "references": {
+       "system": {
+         "path": "./system",
+         "description": "Writing workflow, roles, and craft references"
+       }
+     }
+   }
+   ```
+
+   The `skills` entry is project-scoped: the fiction skills appear only when
+   you open OpenCode in this story repository, not in your other projects.
+   Open the story repository's top folder in OpenCode so the relative paths
+   resolve.
+
+8. **Create a story `AGENTS.md` in the story repository root.** Replace
+   `<STORY TITLE>` with the story's name; the rest is the starting instruction
+   set for agents in this story:
+
+   ```md
+   # <STORY TITLE>
+
+   This is a story repository. Before any story work, read
+   `process/workflow.md` — it is the operating manual for the team, and it
+   defines budgets, approvals, and escalation.
+
+   - Story canon lives under `story/` (pitch, bible, chapters). Follow the
+     workflow's change-control rules. Writing decisions are one immutable ADR
+     per file under `story/bible/decisions/`; never edit, delete, reorder, or
+     renumber an existing ADR — corrections and supersessions are new files
+     citing the old ID. Process/tooling decisions live in the files they
+     govern.
+   - The team's shared role instructions live in `.opencode/roles/`; paired
+     pipeline and interactive definitions live in `.opencode/agents/`. To run
+     the pipeline, use `/swarm` or select **orchestrator-pipeline**. To talk
+     directly to a role, start a new session and use its `/chat-…` command.
+     Authority settles choices; the text settles facts — see the workflow.
+   - `skills/` and `references/` are craft reference material; the team
+     consumes them read-only.
+   ```
+
+9. **Save and publish the story repository.**
+
+   ```sh
+   git add .
+   git commit -m "Start story repository"
+   git branch -M main
+   git push -u origin main
+   ```
+
+   `git status` should show only story files and the small `system` pointer;
+   the system files themselves are not copied into the story repository.
+
+### Updating a story to a newer system version
+
+When you change the writing system in this repository, a story keeps the
+version it was set up with until you choose to update it. To update one story,
+run these commands in the story repository:
+
+```sh
+git -C system fetch origin
+git -C system switch main
+git -C system pull --ff-only
+git add system
+git commit -m "Update writing system"
+git push
 ```
 
-### For Team Projects
-Add to `.claude/settings.json`:
-```json
-{
-  "enabledPlugins": [
-    "github:rhavekost/author-toolkit"
-  ]
-}
+Only the `system` pointer changes; nothing under `story/` is touched. Repeat
+in each story you want to update. When cloning an existing story on another
+computer, include the system checkout with:
+
+```sh
+git clone --recurse-submodules git@github.com:YOUR-NAME/my-story.git
 ```
 
-## Usage
+## Skills included
 
-Invoke skills directly:
+- **fiction-workshop** — collaborative fiction workflow with five editorial
+  personas (developmental editor, line editor, character consultant,
+  continuity tracker, brainstorm partner) plus genre guides.
+- **character-archetypes** — narrative-role and personality archetype
+  taxonomies with analyzer, audit, conformance, and ensemble modes.
+- **story-structure** — percentage-anchored landmark beats and signpost
+  diagnostics, with Map and Audit modes.
+- **narrative-nonfiction** — transformation arcs, metaphor consistency,
+  exercise design, reveal engineering, and voice editing.
+- **prose-mechanics** — 19 sentence-level diagnostic audits (including
+  active/passive, parallel structure, sentence variance, readability, echoes,
+  filter words, dialogue tags, clichés, show vs. tell, and POV consistency),
+  run one at a time and emitting findings in the shared schema.
+- **avoid-ai-writing** — detect and rewrite modes for removing AI-ism patterns.
 
-```bash
-/author-toolkit:fiction-workshop
-/author-toolkit:character-archetypes
-/author-toolkit:story-structure
-/author-toolkit:narrative-nonfiction
-/author-toolkit:prose-mechanics
-/author-toolkit:avoid-ai-writing
-```
-
-Once activated, work with the editorial personas:
-
-```
-# Fiction
-"As developmental editor, analyze Chapter 3"
-"As line editor, polish this dialogue"
-"Brainstorm mode—I need to solve [plot problem]"
-
-# Character archetypes
-"What archetype is this character?"
-"Audit this scene for archetype cliché"
-"Check archetype conformance for chapters 4-8"
-"Run an ensemble balance check on the cast"
-
-# Story structure
-"Map the structure for this story"
-"Audit this manuscript's structure"
-"Check this manuscript for a Faux Climax"
-
-# Nonfiction
-"Help me design the transformation arc for my self-help book"
-"Check metaphor consistency in chapters 4-8"
-"Engineer the reveal for chapter 16"
-
-# Prose mechanics
-"Run active/passive audit on chapter 3"
-"Run sentence-variance audit on chapter 7"
-"Run accessibility audit on the whole manuscript"
-
-# Avoid AI Writing
-"Audit this chapter for AI-isms" (detect mode)
-"Rewrite this chapter to remove AI patterns" (rewrite mode)
-```
-
-## Quick Reference
-
-| Need | Invoke Skill | Then Say |
-|------|--------------|----------|
-| Fiction writing/editing | `/author-toolkit:fiction-workshop` | "Let's build a story bible" or "As developmental editor, analyze Chapter 3" |
-| Developmental pass | `/author-toolkit:fiction-workshop` | "As developmental editor, analyze [chapter]" |
-| Line editing | `/author-toolkit:fiction-workshop` | "As line editor, polish [scene]" |
-| Character work | `/author-toolkit:fiction-workshop` | "As character consultant, is this in character?" |
-| Continuity check | `/author-toolkit:fiction-workshop` | "As continuity tracker, check for inconsistencies" |
-| Get unstuck | `/author-toolkit:fiction-workshop` | "Brainstorm mode—I need to [solve problem]" |
-| Archetype identification | `/author-toolkit:character-archetypes` | "What archetype is this character?" |
-| Archetype cliché check | `/author-toolkit:character-archetypes` | "Audit [scene] for archetype cliché" |
-| Archetype drift check | `/author-toolkit:character-archetypes` | "Check archetype conformance for chapters [X-Y]" |
-| Cast balance check | `/author-toolkit:character-archetypes` | "Run an ensemble balance check on the cast" |
-| Plan new story structure | `/author-toolkit:story-structure` | "Map the structure for this story" |
-| Audit existing structure | `/author-toolkit:story-structure` | "Audit this manuscript's structure" |
-| Nonfiction writing | `/author-toolkit:narrative-nonfiction` | "Let's build a blueprint for [book]" |
-| Reader journey | `/author-toolkit:narrative-nonfiction` | "Design the transformation arc" |
-| Metaphor consistency | `/author-toolkit:narrative-nonfiction` | "Check metaphor consistency in chapters 4-8" |
-| Exercise design | `/author-toolkit:narrative-nonfiction` | "Design exercises for [concept]" |
-| Active/passive pass | `/author-toolkit:prose-mechanics` | "Run active/passive audit on [chapter]" |
-| Parallel structure | `/author-toolkit:prose-mechanics` | "Run parallel-structure audit on [chapter]" |
-| Sentence variance | `/author-toolkit:prose-mechanics` | "Run sentence-variance audit on [chapter]" |
-| Readability audit | `/author-toolkit:prose-mechanics` | "Run accessibility audit on [chapter]" |
-| Audit chapter for AI-isms | `/author-toolkit:avoid-ai-writing` | "Detect mode — flag AI patterns in this chapter" |
-| Clean AI-isms from chapter | `/author-toolkit:avoid-ai-writing` | "Rewrite mode — remove AI patterns from this chapter" |
+These are project-scoped craft skills; they are not part of a general-purpose
+coding setup. Vendored third-party skills retain their original licenses inside
+their skill directories.
 
 ## Attribution
 
-This plugin vendors the `avoid-ai-writing` skill by
-[Conor Bronsdon (@ConorBronsdon)](https://github.com/conorbronsdon),
-sourced from
-[conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing)
+This repository is based on a fork of
+[rhavekost/author-toolkit](https://github.com/rhavekost/author-toolkit)
+(MIT License, Copyright (c) 2026 rhavekost). The upstream copyright notice and
+MIT license terms are retained in [`LICENSE`](LICENSE).
+
+It also vendors the `avoid-ai-writing` skill by
+[Conor Bronsdon (@ConorBronsdon)](https://github.com/ConorBronsdon), sourced
+from [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing)
 and licensed under the MIT License. The upstream `LICENSE` and `README` are
-preserved unmodified inside
-[`skills/avoid-ai-writing/`](skills/avoid-ai-writing/). Full attribution and
-vendored commit SHA are recorded in [ATTRIBUTION.md](ATTRIBUTION.md).
+preserved inside [`skills/avoid-ai-writing/`](skills/avoid-ai-writing/). Full
+attribution and the vendored commit SHA are recorded in
+[ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Vendored third-party skills retain their
-original licenses inside their skill directories — see
+MIT. See [LICENSE](LICENSE). Vendored third-party skills retain their original
+licenses inside their skill directories — see
 [ATTRIBUTION.md](ATTRIBUTION.md) for details.
