@@ -35,10 +35,64 @@ system, not to any one story, and should stay story-agnostic.
 ## Setting up a new story repository
 
 Each story gets its own repository. The story repository holds the story
-files; this repository is attached underneath it as `system/`. The commands
-below are for a terminal on your computer. Replace `YOUR-NAME` and `my-story`
-with your GitHub account and the new story's short repository name. Run each
-command from the folder where you keep your writing projects.
+files; this repository is attached underneath it as `system/`.
+
+### Quick setup (script)
+
+From a checkout of this repository, run:
+
+```sh
+./scripts/new-story.sh ~/writing/my-story "My Story"
+```
+
+The script creates a new git repository at the target path (branch `main`),
+adds this repository as the `system` submodule, copies the `story/`
+templates, creates the expected symlinks, writes `opencode.json`, and writes
+`AGENTS.md` with the story title filled in. It refuses to touch a non-empty
+directory and does not commit or push.
+
+By default, `system/` checks out the default branch of the system repository
+(this checkout's `origin`, or the URL passed with `--system-remote`). To pin
+the story to a specific branch, tag, or commit available on that remote:
+
+```sh
+./scripts/new-story.sh --system-ref my-branch ~/writing/my-story "My Story"
+```
+
+The ref must exist in the remote repository; local-only commits and
+uncommitted changes are not included unless you pass the local checkout path
+with `--system-remote /path/to/proseaic`.
+
+If this checkout's `origin` is not the system remote you want stories to
+track, pass it explicitly:
+
+```sh
+./scripts/new-story.sh --system-remote git@github.com:sc336/proseaic.git \
+  ~/writing/my-story "My Story"
+```
+
+Then review the generated files, initialize the GitHub repository if you
+want one, and commit:
+
+```sh
+cd ~/writing/my-story
+git add .
+git commit -m "Start story repository"
+git remote add origin git@github.com:YOUR-NAME/my-story.git
+git push -u origin main
+```
+
+Open the story repository's top folder in OpenCode, fill in
+`story/pitch.md` (or develop it with `/chat-director`), then run `/swarm`
+for Phase 1. To update the story later, see
+[Updating a story to a newer system version](#updating-a-story-to-a-newer-system-version).
+
+### Manual setup
+
+The commands below are for a terminal on your computer and do the same setup
+by hand. Replace `YOUR-NAME` and `my-story` with your GitHub account and the
+new story's short repository name. Run each command from the folder where you
+keep your writing projects.
 
 1. **Create an empty repository on GitHub.** Name it after the story (for
    example `my-story`) and leave "Add a README file" unchecked. Keep it private

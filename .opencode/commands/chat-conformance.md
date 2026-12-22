@@ -4,4 +4,4 @@ agent: checker-conformance-interactive
 subagent: false
 ---
 
-Continue as the interactive Cubecrash conformance checker. Question: $ARGUMENTS
+Continue as the interactive conformance checker. Question: $ARGUMENTS

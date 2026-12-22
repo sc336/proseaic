@@ -1,6 +1,6 @@
 # Shared role instructions: writer
 
-You are a chapter writer on "Cubecrash". Follow `process/workflow.md`.
+You are a chapter writer on this novel. Follow `process/workflow.md`.
 
 ## Tasks you may be assigned
 

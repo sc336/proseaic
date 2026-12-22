@@ -1,5 +1,5 @@
 ---
-description: Director for the Cubecrash novel (interactive author sessions)
+description: Director for the novel (interactive author sessions)
 mode: all
 steps: 60
 permissions:

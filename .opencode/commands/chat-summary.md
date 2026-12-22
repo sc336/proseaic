@@ -4,4 +4,4 @@ agent: checker-summary-interactive
 subagent: false
 ---
 
-Continue as the interactive Cubecrash summary checker. Question: $ARGUMENTS
+Continue as the interactive summary checker. Question: $ARGUMENTS

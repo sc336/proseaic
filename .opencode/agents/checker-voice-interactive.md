@@ -1,5 +1,5 @@
 ---
-description: Voice-continuity checker for the Cubecrash novel (interactive author sessions)
+description: Voice-continuity checker for the novel (interactive author sessions)
 mode: all
 steps: 60
 permissions:

@@ -8,6 +8,8 @@ show the layout each story repo uses.
 - Before changing the workflow, role definitions, or story templates, read
   `process/workflow.md` — it is the operating manual for the team, and it
   defines budgets, approvals, and escalation.
+- `scripts/new-story.sh` scaffolds a new story repository from this repo
+  (see `README.md`, "Setting up a new story repository").
 - Story repos hold their own canon under `story/` (pitch, bible, chapters).
   Follow the workflow's change-control rules there. Writing decisions are one
   immutable ADR per file under `story/bible/decisions/`; never edit, delete,

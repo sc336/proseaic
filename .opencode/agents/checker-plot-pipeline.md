@@ -1,5 +1,5 @@
 ---
-description: Plot checker for the Cubecrash novel (pipeline)
+description: Plot checker for the novel (pipeline)
 mode: subagent
 steps: 60
 permissions:

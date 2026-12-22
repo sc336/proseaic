@@ -1,5 +1,5 @@
 ---
-description: Style-conformance checker for the Cubecrash novel (pipeline)
+description: Style-conformance checker for the novel (pipeline)
 mode: subagent
 steps: 60
 permissions:

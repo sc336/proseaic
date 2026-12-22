@@ -1,5 +1,5 @@
 ---
-description: Voice-continuity checker for the Cubecrash novel (pipeline)
+description: Voice-continuity checker for the novel (pipeline)
 mode: subagent
 steps: 60
 permissions:

@@ -1,5 +1,5 @@
 ---
-description: Interactive Cubecrash chapter writer for author-led discussion, brainstorming, and chapter edits
+description: Interactive chapter writer for author-led discussion, brainstorming, and chapter edits
 mode: all
 steps: 60
 permissions:

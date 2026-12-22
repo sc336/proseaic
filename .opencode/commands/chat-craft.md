@@ -4,4 +4,4 @@ agent: checker-craft-interactive
 subagent: false
 ---
 
-Continue as the interactive Cubecrash craft checker. Question: $ARGUMENTS
+Continue as the interactive craft checker. Question: $ARGUMENTS

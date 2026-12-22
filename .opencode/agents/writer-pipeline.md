@@ -1,5 +1,5 @@
 ---
-description: Chapter writer for the Cubecrash novel (pipeline)
+description: Chapter writer for the novel (pipeline)
 mode: subagent
 steps: 60
 permissions:

@@ -4,4 +4,4 @@ agent: checker-setting-interactive
 subagent: false
 ---
 
-Continue as the interactive Cubecrash setting checker. Question: $ARGUMENTS
+Continue as the interactive setting checker. Question: $ARGUMENTS

@@ -1,7 +1,7 @@
 ---
-description: Chat with the Cubecrash director
+description: Chat with the director
 agent: director-interactive
 subagent: false
 ---
 
-Continue as the interactive Cubecrash director. Topic: $ARGUMENTS
+Continue as the interactive director. Topic: $ARGUMENTS

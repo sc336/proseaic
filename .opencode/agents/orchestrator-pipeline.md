@@ -1,5 +1,5 @@
 ---
-description: Orchestrator for the Cubecrash writing team (pipeline)
+description: Orchestrator for the writing team (pipeline)
 mode: primary
 steps: 60
 permissions:

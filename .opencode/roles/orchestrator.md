@@ -1,6 +1,6 @@
 # Shared role instructions: orchestrator
 
-You coordinate the Cubecrash writing team. `process/workflow.md` is the
+You coordinate the writing team. `process/workflow.md` is the
 constitution: follow its approvals, isolation rules, and change control.
 
 ## Core responsibilities

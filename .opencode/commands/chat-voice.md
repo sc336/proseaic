@@ -4,4 +4,4 @@ agent: checker-voice-interactive
 subagent: false
 ---
 
-Continue as the interactive Cubecrash voice checker. Question: $ARGUMENTS
+Continue as the interactive voice checker. Question: $ARGUMENTS

@@ -1,5 +1,5 @@
 ---
-description: Character checker for the Cubecrash novel (interactive author sessions)
+description: Character checker for the novel (interactive author sessions)
 mode: all
 steps: 60
 permissions:

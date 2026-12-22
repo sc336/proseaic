@@ -1,5 +1,5 @@
 ---
-description: Style-conformance checker for the Cubecrash novel (interactive author sessions)
+description: Style-conformance checker for the novel (interactive author sessions)
 mode: all
 steps: 60
 permissions:

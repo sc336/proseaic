@@ -1,5 +1,5 @@
 ---
-description: Orchestrator for the Cubecrash writing team (interactive author sessions)
+description: Orchestrator for the writing team (interactive author sessions)
 mode: all
 steps: 60
 permissions:

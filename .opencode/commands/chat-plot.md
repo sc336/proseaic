@@ -4,4 +4,4 @@ agent: checker-plot-interactive
 subagent: false
 ---
 
-Continue as the interactive Cubecrash plot checker. Question: $ARGUMENTS
+Continue as the interactive plot checker. Question: $ARGUMENTS
