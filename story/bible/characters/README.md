@@ -1,0 +1,49 @@
+# Character files
+
+One file per named character, named after them (e.g. `mara.md`). Created by
+the director in Phase 1; afterwards only through the workflow's change
+control (the character's checker reviews entries; the director approves
+anything that touches plot or other characters; contradictions of existing
+canon go to the author). Writers never edit these files — they propose.
+
+**Major characters** have a standing checker invoked on every chapter they
+appear in. Promoting a character to major is an author call.
+
+## Template
+
+```markdown
+# <Name>
+
+> Maintained under process/workflow.md change control. One-sentence identity.
+
+## Identity
+- Role in the story: ...
+- One-line essence: ...
+
+## Core (Want / Need / Wound / Lie)
+<!-- See skills/fiction-workshop/references/character-work.md -->
+- Want (conscious goal): ...
+- Need (unconscious truth they must learn): ...
+- Wound (past injury driving them): ...
+- Lie (the false belief they act on): ...
+
+## Voice
+- Speech patterns, vocabulary, rhythms; what they never say.
+
+## Knowledge timeline
+- What they know and when they learn it (chapter refs). Checkers use this
+  for impossible-knowledge objections.
+
+## Relationships
+- Per character: stance, history, how it shifts.
+
+## Dilemmas ledger
+| Dilemma | Raised (ch) | Status | Resolved (ch) |
+|---|---|---|---|
+| | | open | |
+
+Status: `open` → `forced` (they had to act) → `resolved` / `abandoned`.
+
+## Arc notes
+- Where they are in their arc, chapter by chapter, briefly.
+```
