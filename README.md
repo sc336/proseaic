@@ -154,6 +154,12 @@ command from the folder where you keep your writing projects.
    `git status` should show only story files and the small `system` pointer;
    the system files themselves are not copied into the story repository.
 
+10. **Optional: add story-specific technical rules.** If this story has
+    non-canon rules specific to it (local tooling conventions, working
+    constraints, and the like), add them to this story repository's own
+    `AGENTS.md`. Keep them out of canon under `story/` and out of the system
+    repo; this system repository remains story-agnostic.
+
 ### Updating a story to a newer system version
 
 When you change the writing system in this repository, a story keeps the
