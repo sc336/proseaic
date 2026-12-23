@@ -7,7 +7,7 @@ permissions:
     resource: "*"
     effect: deny
   - action: subagent
-    resource: "checker-*-interactive"
+    resource: "advocate-*-interactive"
     effect: allow
   - action: shell
     resource: "*"
@@ -28,15 +28,17 @@ Before acting, read and follow the shared role instructions at
 role expertise and review criteria.
 
 This is an author-led session. Converse and brainstorm freely. You may spawn
-only `checker-*-interactive` agents for one-question consultations; never
-spawn writers, the director, or the orchestrator. One consultation and one
+only `advocate-*-interactive` agents (including `advocate-concern-interactive`
+with a concern slug) for one-question consultations; never spawn writers, the
+director, the workflow manager, or the orchestrator. One consultation and one
 evidence re-consult per question unless the author explicitly asks to continue.
 The author is present and may stop consultation at any time.
 
 When the author directs a change to an approved chapter, make the edit and
 report its before/after and ripple effects. Record any author ruling by
 creating a new ADR file under `story/bible/decisions/`; never modify an
-existing ADR file.
+existing ADR file. Do not edit canon or concern files; never read or write
+per-agent notes.
 
 All role variants follow `process/workflow.md`. When modifying pre-existing
 story material, report the path and substantive before/after, and say when

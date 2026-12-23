@@ -139,8 +139,10 @@ SYSTEM="$TARGET/system"
 
 # Fail early with an actionable message if the chosen ref is incomplete.
 missing=""
-for path in process/workflow.md story/pitch.md .opencode/roles \
-  .opencode/agents .opencode/commands; do
+for path in process/workflow.md story/pitch.md story/bible/concerns \
+  story/agent-notes story/manager .opencode/roles .opencode/agents \
+  .opencode/commands .opencode/commands/chat-advocate.md \
+  .opencode/commands/chat-manager.md; do
   [ -e "$SYSTEM/$path" ] || missing="$missing $path"
 done
 sub_sha=$(git -C "$SYSTEM" rev-parse --short HEAD 2>/dev/null || printf 'unknown')
@@ -217,13 +219,21 @@ defines budgets, approvals, and escalation.
   renumber an existing ADR — corrections and supersessions are new files
   citing the old ID. Process/tooling decisions live in the files they
   govern.
+- Author-owned concerns live under `story/bible/concerns/` (one concern
+  advocate per active concern). Per-agent notes under `story/agent-notes/`
+  are private, non-binding memory; workflow manager reports under
+  `story/manager/` are observations, not canon or ADRs.
 - The team's shared role instructions live in `.opencode/roles/`; paired
   pipeline and interactive definitions live in `.opencode/agents/`. To run
   the pipeline, use `/swarm` or select **orchestrator-pipeline**. To talk
-  directly to a role, start a new session and use its `/chat-…` command.
-  Authority settles choices; the text settles facts — see the workflow.
+  directly to a role, start a new session and use its `/chat-…` command
+  (including `/chat-advocate` for a concern advocate and `/chat-manager`
+  for the workflow manager). Authority settles choices; the text settles
+  facts — see the workflow.
 - `skills/` and `references/` are craft reference material; the team
   consumes them read-only.
+- The author guide for declaring concerns and reading advocate/workflow
+  manager output is `system/docs/working-with-advocates.md`.
 EOF
   TITLE="$STORY_TITLE" perl -0pi -e 's/\Q__STORY_TITLE__\E/$ENV{TITLE}/g' \
     "$TARGET/AGENTS.md"
@@ -244,10 +254,23 @@ check "$TARGET/story/pitch.md"
 check "$TARGET/story/bible/setting.md"
 check "$TARGET/story/bible/plot.md"
 check "$TARGET/story/bible/style.md"
+check "$TARGET/story/bible/characters/README.md"
+check "$TARGET/story/bible/concerns/README.md"
+check "$TARGET/story/bible/decisions/README.md"
 check "$TARGET/story/chapters/README.md"
+check "$TARGET/story/agent-notes/README.md"
+check "$TARGET/story/manager/README.md"
+check "$TARGET/.opencode/roles/advocate-concern.md"
+check "$TARGET/.opencode/roles/workflow-manager.md"
 check "$TARGET/.opencode/roles"
 check "$TARGET/.opencode/agents"
+check "$TARGET/.opencode/agents/advocate-concern-pipeline.md"
+check "$TARGET/.opencode/agents/advocate-concern-interactive.md"
+check "$TARGET/.opencode/agents/workflow-manager-pipeline.md"
+check "$TARGET/.opencode/agents/workflow-manager-interactive.md"
 check "$TARGET/.opencode/commands"
+check "$TARGET/.opencode/commands/chat-advocate.md"
+check "$TARGET/.opencode/commands/chat-manager.md"
 check "$TARGET/opencode.json"
 check "$TARGET/AGENTS.md"
 

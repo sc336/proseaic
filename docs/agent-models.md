@@ -2,7 +2,7 @@
 
 Every story repository can decide which AI model each team role runs on —
 a stronger model for the director's rulings, a different family for the
-writer than for the checkers, or a cheaper model for routine passes. This
+writer than for the advocates, or a cheaper model for routine passes. This
 is a per-story setting: it lives in the story repository, not in the
 writing system, so each story can make its own choice and the shared team
 definitions stay model-neutral.
@@ -47,7 +47,9 @@ it should use:
     "orchestrator-pipeline": { "model": "anthropic/claude-sonnet-5-5" },
     "writer-pipeline": { "model": "anthropic/claude-opus-4-5" },
     "director-pipeline": { "model": "anthropic/claude-opus-4-5#high" },
-    "checker-conformance-pipeline": { "model": "openai/gpt-6.1-sol" }
+    "advocate-conformance-pipeline": { "model": "openai/gpt-6.1-sol" },
+    "advocate-concern-pipeline": { "model": "anthropic/claude-sonnet-5-5" },
+    "workflow-manager-pipeline": { "model": "openai/gpt-6.1-sol" }
   }
 }
 ```
@@ -74,24 +76,44 @@ the file name without `.md`. The full list:
 | Orchestrator | `orchestrator-pipeline` | `orchestrator-interactive` |
 | Director | `director-pipeline` | `director-interactive` |
 | Writer | `writer-pipeline` | `writer-interactive` |
-| Setting checker | `checker-setting-pipeline` | `checker-setting-interactive` |
-| Character checker | `checker-character-pipeline` | `checker-character-interactive` |
-| Plot checker | `checker-plot-pipeline` | `checker-plot-interactive` |
-| Conformance checker | `checker-conformance-pipeline` | `checker-conformance-interactive` |
-| Craft checker | `checker-craft-pipeline` | `checker-craft-interactive` |
-| Voice checker | `checker-voice-pipeline` | `checker-voice-interactive` |
-| Summary checker | `checker-summary-pipeline` | `checker-summary-interactive` |
+| Setting advocate | `advocate-setting-pipeline` | `advocate-setting-interactive` |
+| Character advocate | `advocate-character-pipeline` | `advocate-character-interactive` |
+| Plot advocate | `advocate-plot-pipeline` | `advocate-plot-interactive` |
+| Conformance advocate | `advocate-conformance-pipeline` | `advocate-conformance-interactive` |
+| Craft advocate | `advocate-craft-pipeline` | `advocate-craft-interactive` |
+| Voice advocate | `advocate-voice-pipeline` | `advocate-voice-interactive` |
+| Summary advocate | `advocate-summary-pipeline` | `advocate-summary-interactive` |
+| Concern advocate (one per active concern, parametrised by slug) | `advocate-concern-pipeline` | `advocate-concern-interactive` |
+| Workflow manager (observer, not a second orchestrator) | `workflow-manager-pipeline` | `workflow-manager-interactive` |
 
 Any agent you don't list simply keeps the default behavior (see below).
 Setting a role's pipeline and interactive agents to the same model keeps
 the role consistent whether it runs in the pipeline or in a direct
-`/chat-…` session.
+`/chat-…` session. There is one concern-advocate agent ID (`advocate-concern-*`)
+for all concerns; its concern is chosen per brief by slug, not by model
+config. Likewise `/chat-advocate` (concern slug + question) and `/chat-manager`
+use the interactive concern-advocate and workflow-manager agents.
+
+### Existing stories: migrating `checker-*` keys
+
+Stories created before the checker → advocate rename may have `checker-*`
+entries in `opencode.json`. Rename each key to its matching `advocate-*` ID
+(for example `"checker-conformance-pipeline"` →
+`"advocate-conformance-pipeline"`, `"checker-character-interactive"` →
+`"advocate-character-interactive"`). Old `checker-*` keys no longer match any
+agent, so those model choices would silently stop applying. You may also add
+entries for the new `advocate-concern-*` and `workflow-manager-*` agents.
+Updating the story's system submodule brings the renamed role/agent
+definitions and docs, but not new `story/` files: when adopting concerns,
+create `story/bible/concerns/`, `story/agent-notes/`, and `story/manager/` in
+the story repo from the templates in `system/story/`. Historical ADR text is
+never rewritten.
 
 ## How OpenCode picks the model
 
 - **Agents you configured** always run on the model you named for them.
 - **Agents you didn't configure** inherit the model of the session that
-  launched them. In the pipeline, that means every unconfigured checker
+  launched them. In the pipeline, that means every unconfigured advocate
   runs on the orchestrator session's model.
 - **Your default session model** can be set once per story with a
   top-level `"model"` line in the same file (also `provider/model`
@@ -121,17 +143,18 @@ A minimal setup that only fixes the default:
 
 A few rules of thumb for this workflow in particular:
 
-- **Don't switch a checker's model between its review and verify passes.**
-  A checker re-checking its own objections should be the same model that
+- **Don't switch an advocate's model between its review and verify passes.**
+  An advocate re-checking its own objections should be the same model that
   raised them. Because the model is set per agent (not per pass), this
   happens automatically — just don't change the config mid-chapter.
-- **Consider a different model family for writers and checkers.** Gates
+- **Consider a different model family for writers and advocates.** Gates
   catch more when they don't share the writer's blind spots. This is a
   per-story judgement call, not a rule.
 - **Spend strength where decisions are binding.** Director steers and
-  rulings, and the summary checker's genuineness calls, are the points
+  rulings, and the summary advocate's genuineness calls, are the points
   where a wrong decision is expensive. Routine verify passes are the
-  cheapest place in the pipeline.
+  cheapest place in the pipeline. The workflow manager observes and
+  recommends (no steers or rulings), so it usually needs less strength.
 - **Measure before committing to a big change.** Run one chapter with the
   new arrangement and read the reviews before adopting it for the whole
   book.

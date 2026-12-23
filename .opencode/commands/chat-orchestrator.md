@@ -1,5 +1,5 @@
 ---
-description: Discuss workflow or consult a director or checker
+description: Discuss workflow or consult a director, advocate, or workflow manager
 agent: orchestrator-interactive
 subagent: false
 ---

@@ -1,7 +1,7 @@
 ---
-description: Chat with the line-craft checker
-agent: checker-craft-interactive
+description: Chat with the line-craft advocate
+agent: advocate-craft-interactive
 subagent: false
 ---
 
-Continue as the interactive craft checker. Question: $ARGUMENTS
+Continue as the interactive craft advocate. Question: $ARGUMENTS

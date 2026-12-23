@@ -3,12 +3,19 @@
 One file per named character, in lowercase kebab-case (e.g.
 `character-name.md`). Created by
 the director in Phase 1; afterwards only through the workflow's change
-control (the character's checker reviews entries; the director approves
+control (the character's advocate reviews entries; the director approves
 anything that touches plot or other characters; contradictions of existing
 canon go to the author). Writers never edit these files — they propose.
 
-**Major characters** have a standing checker invoked on every chapter they
-appear in. Promoting a character to major is an author call.
+**Major characters** have a standing character advocate invoked on every
+chapter they appear in. Promoting a character to major (and giving them a
+standing advocate) is an author call. The character advocate's private,
+non-binding notes live under `story/agent-notes/advocate-character-<name>/`.
+
+Concerns (tone, symbolism, product placement, class rubrics, and the like) are
+not characters and have no evolving state; they live as author-owned standing
+criteria under `story/bible/concerns/` with one generic concern advocate per
+active concern.
 
 ## Template
 
@@ -32,8 +39,8 @@ appear in. Promoting a character to major is an author call.
 - Speech patterns, vocabulary, rhythms; what they never say.
 
 ## Knowledge timeline
-- What they know and when they learn it (chapter refs). Checkers use this
-  for impossible-knowledge objections.
+- What they know and when they learn it (chapter refs). Character advocates
+  use this for impossible-knowledge objections.
 
 ## Relationships
 - Per character: stance, history, how it shifts.

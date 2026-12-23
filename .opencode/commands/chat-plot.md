@@ -1,7 +1,7 @@
 ---
-description: Chat with the plot checker
-agent: checker-plot-interactive
+description: Chat with the plot advocate
+agent: advocate-plot-interactive
 subagent: false
 ---
 
-Continue as the interactive plot checker. Question: $ARGUMENTS
+Continue as the interactive plot advocate. Question: $ARGUMENTS

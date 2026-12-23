@@ -1,7 +1,7 @@
 ---
-description: Chat with the voice-continuity checker
-agent: checker-voice-interactive
+description: Chat with the voice-continuity advocate
+agent: advocate-voice-interactive
 subagent: false
 ---
 
-Continue as the interactive voice checker. Question: $ARGUMENTS
+Continue as the interactive voice advocate. Question: $ARGUMENTS

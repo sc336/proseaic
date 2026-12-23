@@ -10,7 +10,7 @@
 
 ## Themes
 
-<!-- What the story is about underneath the events. Checkers cite these when
+<!-- What the story is about underneath the events. Advocates cite these when
      judging whether a chapter earns its beats. -->
 
 ## Beat map
@@ -28,7 +28,7 @@ exists) → `approved` (chapter signed off, logged in a decision ADR under
 
 ## Thread ledger
 
-<!-- Every foreshadowing plant and setup/payoff pair. The plot checker
+<!-- Every foreshadowing plant and setup/payoff pair. The plot advocate
      cites these rows; the orchestrator updates status on chapter approval. -->
 
 | Thread | Planted (ch) | Due (ch) | Status | Notes |

@@ -1,5 +1,5 @@
 ---
-description: Line-craft checker for the novel (pipeline)
+description: Line-craft advocate for the novel (pipeline)
 mode: subagent
 steps: 60
 permissions:
@@ -12,13 +12,16 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
+  - action: edit
+    resource: "story/agent-notes/advocate-craft/**"
+    effect: allow
 ---
 
 Before acting, read and follow the shared role instructions at
-`.opencode/roles/checker-craft.md`. That file is the single source of truth for your
+`.opencode/roles/advocate-craft.md`. That file is the single source of truth for your
 role expertise and review criteria.
 
-This is a one-question pipeline checker session. Review only the material in the orchestrator's brief. Never spawn subagents or run shell commands.
+This is a one-question pipeline advocate session. Review only the material in the orchestrator's brief. Never spawn subagents or run shell commands. You may read and write only your own notes directory at `story/agent-notes/advocate-craft/**`; notes are non-binding private memory.
 
 All role variants follow `process/workflow.md`. Never edit or remove existing
 ADR files under `story/bible/decisions/`; create a new ADR file only when your

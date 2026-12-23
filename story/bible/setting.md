@@ -2,7 +2,7 @@
 
 > **STATUS: stub — the director drafts this from `story/pitch.md` in Phase 1 of
 > `process/workflow.md`.** Maintained under the workflow's change control.
-> Every fact gets a stable ID (`[SET-n]`) so checkers can cite it exactly.
+> Every fact gets a stable ID (`[SET-n]`) so advocates can cite it exactly.
 
 ## World overview
 
@@ -10,7 +10,7 @@
 
 ## Hard facts and rules
 
-<!-- Numbered, each with an ID. These are the setting checker's blocking
+<!-- Numbered, each with an ID. These are the setting advocate's blocking
      criteria. -->
 <!-- - [SET-1] ... -->
 

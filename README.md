@@ -16,12 +16,17 @@ retains its craft skills and Claude Code plugin packaging. See
 
 - `process/workflow.md` — operating manual for the writing team: phases,
   change control, objection rules, budgets, and escalation.
-- `story/` — story-repository templates: `pitch.md`, bible files, chapter
-  layout/summary template, and decision ADR template.
+- `story/` — story-repository templates: `pitch.md`, bible files (including
+  author-owned concern files under `bible/concerns/`), chapter layout, summary
+  and review-log templates, decision ADR template, private per-agent notes
+  under `agent-notes/`, and workflow manager reports under `manager/`.
 - `skills/` — craft skills for fiction, narrative nonfiction, story structure,
   prose mechanics, and AI-writing detection/rewrite.
 - `references/finding-schema.json` — shared JSON schema for diagnostic
   findings emitted by skill audits.
+- `docs/working-with-advocates.md` — plain-language author guide: what
+  advocates are, how to declare concerns, choose severity/priority, interpret
+  advisory responses and workflow manager reports, plus worked examples.
 - `docs/agent-models.md` — guide for story owners on choosing which model
   each team agent runs on (per-story config, no system changes needed).
 - `AGENTS.md` — instructions for agents working on the system repository.
@@ -88,7 +93,10 @@ Open the story repository's top folder in OpenCode, fill in
 `story/pitch.md` (or develop it with `/chat-director`), then run `/swarm`
 for Phase 1. To choose which AI model each team agent runs on in this
 story (by default they inherit your session's model), see
-[Choosing models for the writing team](docs/agent-models.md). To update
+[Choosing models for the writing team](docs/agent-models.md). To declare
+concerns (tone, symbolism, product placement, etc.) and understand advocate
+reviews, advisory responses, and workflow manager reports, read
+[Working with advocates](docs/working-with-advocates.md). To update
 the story later, see
 [Updating a story to a newer system version](#updating-a-story-to-a-newer-system-version).
 
@@ -192,11 +200,17 @@ keep your writing projects.
      renumber an existing ADR — corrections and supersessions are new files
      citing the old ID. Process/tooling decisions live in the files they
      govern.
+   - Author-owned concerns live under `story/bible/concerns/` (one concern
+     advocate per active concern). Per-agent notes under `story/agent-notes/`
+     are private, non-binding memory; workflow manager reports under
+     `story/manager/` are observations, not canon or ADRs.
    - The team's shared role instructions live in `.opencode/roles/`; paired
      pipeline and interactive definitions live in `.opencode/agents/`. To run
      the pipeline, use `/swarm` or select **orchestrator-pipeline**. To talk
-     directly to a role, start a new session and use its `/chat-…` command.
-     Authority settles choices; the text settles facts — see the workflow.
+     directly to a role, start a new session and use its `/chat-…` command
+     (including `/chat-advocate` for a concern advocate and `/chat-manager`
+     for the workflow manager). Authority settles choices; the text settles
+     facts — see the workflow.
    - `skills/` and `references/` are craft reference material; the team
      consumes them read-only.
    ```
@@ -241,6 +255,22 @@ computer, include the system checkout with:
 ```sh
 git clone --recurse-submodules git@github.com:YOUR-NAME/my-story.git
 ```
+
+### Adopting the advocate/concern changes in an existing story
+
+Updating to a system version with declarations and advocates brings renamed
+roles/agents and docs, but the story's own `story/` files do not gain new
+template directories automatically. When adopting concerns:
+
+- create `story/bible/concerns/`, `story/agent-notes/`, and `story/manager/`
+  from the READMEs in `system/story/`;
+- rename any `checker-*` agent model keys in `opencode.json` to `advocate-*`
+  (see [Choosing models for the writing team](docs/agent-models.md));
+- read [Working with advocates](docs/working-with-advocates.md) and write
+  concern files under `story/bible/concerns/`.
+
+Historical decision ADR text is never rewritten; process changes live in the
+system files they govern.
 
 ## Skills included
 

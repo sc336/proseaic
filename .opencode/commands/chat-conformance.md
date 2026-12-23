@@ -1,7 +1,7 @@
 ---
-description: Chat with the style-conformance checker
-agent: checker-conformance-interactive
+description: Chat with the style-conformance advocate
+agent: advocate-conformance-interactive
 subagent: false
 ---
 
-Continue as the interactive conformance checker. Question: $ARGUMENTS
+Continue as the interactive conformance advocate. Question: $ARGUMENTS

@@ -1,7 +1,7 @@
 ---
-description: Chat with the setting checker
-agent: checker-setting-interactive
+description: Chat with the setting advocate
+agent: advocate-setting-interactive
 subagent: false
 ---
 
-Continue as the interactive setting checker. Question: $ARGUMENTS
+Continue as the interactive setting advocate. Question: $ARGUMENTS

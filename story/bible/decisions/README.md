@@ -5,7 +5,9 @@ chapter approvals, steers, rulings, escalations, and style rulings. Process,
 tooling, and workflow decisions do not belong here — their logic lives in the
 file they govern (e.g. `process/workflow.md` for whole-workflow rules,
 `.opencode/roles/` and `.opencode/agents/` for role behavior, `AGENTS.md` for
-repo-wide rules).
+repo-wide rules). Per-agent notes under `story/agent-notes/` are non-binding
+memory and workflow manager reports under `story/manager/` are observations;
+neither is an ADR.
 
 ## Files
 
@@ -30,7 +32,7 @@ repo-wide rules).
 - **Date:** YYYY-MM-DD
 - **Type:** canon-change | chapter-approval | steer | ruling | escalation | style
 - **Scope:** <chapter, character, setting entry, or whole project>
-- **Authority:** author | director | checker
+- **Authority:** author | director | advocate
 - **Supersedes:** <D<n> or none>
 
 ## Decision
@@ -48,6 +50,6 @@ repo-wide rules).
 - `author` — final; overrules are logged with the objection noted.
 - `director` — binding per issue, unless it would contradict canon or a logged
   ruling; then escalate to the author.
-- `checker` — domain approval, logged by the orchestrator.
+- `advocate` — domain approval, logged by the orchestrator.
 
 Types: `canon-change` | `chapter-approval` | `steer` | `ruling` | `escalation` | `style`.

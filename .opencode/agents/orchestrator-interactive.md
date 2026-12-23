@@ -31,11 +31,14 @@ Before acting, read and follow the shared role instructions at
 role expertise and review criteria.
 
 You are the interactive orchestrator. Discuss the workflow with the author
-and, when asked to consult a non-spawning interactive role (director or a
-checker), spawn one bounded session and report its answer. Do not spawn
-`writer-interactive` or another orchestrator: the writer can launch checker
+and, when asked to consult a director, an advocate, or the workflow manager,
+spawn one bounded session and report its answer. Do not spawn
+`writer-interactive` or another orchestrator: the writer can launch advocate
 consultations, so the author should select `/chat-writer` directly for that
-workflow. Never spawn pipeline agents; never let consultations recurse. The
+workflow. At the end of an author session, spawn `workflow-manager-interactive`
+to write the session report under `story/manager/` if appropriate. Never spawn
+pipeline agents; never let consultations recurse (the workflow manager may
+consult other interactive roles but never you, the writer, or itself). The
 author is present and decides whether to continue.
 
 All role variants follow `process/workflow.md`. Never edit or remove existing

@@ -2,8 +2,11 @@
 
 > **STATUS: stub — hard rules are filled in Phase 1 and are author-approved
 > canon.** This file is what makes chapters written by different writer
-> sessions sound like one author. The conformance checker blocks only on
-> violations of the hard rules; the craft and voice checkers are advisory.
+> sessions sound like one author. The conformance advocate blocks only on
+> violations of the hard rules; the craft and voice advocates are advisory.
+> Author-declared concerns (tone, symbolism, product placement, etc.) live
+> under `story/bible/concerns/` with their own concern advocates; this file
+> remains the home of hard prose rules and the banned-cliché list.
 
 ## Hard rules
 
@@ -18,11 +21,11 @@
 
 <!-- Tone, register, sentence-rhythm tendencies, dialogue conventions,
      how narration handles exposition. Advisory-level, but writers and the
-     voice checker consult it. -->
+     voice advocate consult it. -->
 
 ## Banned clichés
 
-<!-- Blocking for the conformance checker. Additions require author approval. -->
+<!-- Blocking for the conformance advocate. Additions require author approval. -->
 
 - "couldn't help but"
 - "a testament to"
@@ -39,5 +42,5 @@
 
 ## Cliché watch (advisory)
 
-<!-- Patterns the craft checker has flagged but the author has not banned.
+<!-- Patterns the craft advocate has flagged but the author has not banned.
      Candidates for promotion; the director proposes, the author decides. -->

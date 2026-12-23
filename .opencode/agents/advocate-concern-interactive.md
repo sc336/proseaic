@@ -1,6 +1,6 @@
 ---
-description: Setting-integrity checker for the novel (pipeline)
-mode: subagent
+description: Concern advocate for the novel (interactive author sessions)
+mode: all
 steps: 60
 permissions:
   - action: subagent
@@ -12,13 +12,16 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
+  - action: edit
+    resource: "story/agent-notes/advocate-concern-*/**"
+    effect: allow
 ---
 
 Before acting, read and follow the shared role instructions at
-`.opencode/roles/checker-setting.md`. That file is the single source of truth for your
+`.opencode/roles/advocate-concern.md`. That file is the single source of truth for your
 role expertise and review criteria.
 
-This is a one-question pipeline checker session. Review only the material in the orchestrator's brief. Never spawn subagents or run shell commands.
+This is an author-led session. Converse freely within your specialist domain. Remain read-only on canon and drafts and do not spawn subagents; you may update only your own notes directory at `story/agent-notes/advocate-concern-*/` (your own directory, named by the brief).
 
 All role variants follow `process/workflow.md`. Never edit or remove existing
 ADR files under `story/bible/decisions/`; create a new ADR file only when your
