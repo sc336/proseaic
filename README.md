@@ -22,6 +22,8 @@ retains its craft skills and Claude Code plugin packaging. See
   prose mechanics, and AI-writing detection/rewrite.
 - `references/finding-schema.json` — shared JSON schema for diagnostic
   findings emitted by skill audits.
+- `docs/agent-models.md` — guide for story owners on choosing which model
+  each team agent runs on (per-story config, no system changes needed).
 - `AGENTS.md` — instructions for agents working on the system repository.
 - `.claude-plugin/` — Claude Code plugin metadata retained from the upstream
   `author-toolkit` fork.
@@ -84,7 +86,10 @@ git push -u origin main
 
 Open the story repository's top folder in OpenCode, fill in
 `story/pitch.md` (or develop it with `/chat-director`), then run `/swarm`
-for Phase 1. To update the story later, see
+for Phase 1. To choose which AI model each team agent runs on in this
+story (by default they inherit your session's model), see
+[Choosing models for the writing team](docs/agent-models.md). To update
+the story later, see
 [Updating a story to a newer system version](#updating-a-story-to-a-newer-system-version).
 
 ### Manual setup
